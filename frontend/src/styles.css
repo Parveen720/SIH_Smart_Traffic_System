@@ -1,0 +1,5 @@
+:root{--bg:#f7fafc;--fg:#0f172a}
+body{margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--fg)}
+.app{max-width:1000px;margin:32px auto;padding:16px}
+header h1{margin:0 0 16px}
+section{background:#fff;padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
