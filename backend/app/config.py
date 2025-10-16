@@ -7,3 +7,6 @@ class config:
     REDIS_PORT = os.getenv("REDIS_PORT")
     REDIS_PASS = os.getenv("REDIS_PASS")
     REDIS_SSL = os.getenv("REDIS_SSL") == "True"
+    INFLUXDB_TOKEN = os.getenv("INFLUXDB_TOKEN")
+    INFLUX_ORG = os.getenv("INFLUX_ORG")
+    INFLUX_HOST = os.getenv("INFLUX_HOST")

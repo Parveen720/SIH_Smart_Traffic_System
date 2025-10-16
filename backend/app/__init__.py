@@ -1,6 +1,7 @@
 from flask import Flask
 from flask_cors import CORS
 import redis
+from influxdb_client_3 import InfluxDBClient3
 from .config import config
 
 from .blueprints.main import main as main_bp
@@ -15,6 +16,12 @@ def create_app():
         port=app.config["REDIS_PORT"],
         password=app.config["REDIS_PASS"],
         ssl=app.config['REDIS_SSL']
+    )
+
+    app.influx = InfluxDBClient3(
+        org=app.config["INFLUX_ORG"],
+        token=app.config["INFLUXDB_TOKEN"],
+        host=app.config["INFLUX_HOST"],
     )
 
     app.register_blueprint(main_bp)
