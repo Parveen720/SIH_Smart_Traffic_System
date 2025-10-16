@@ -1,7 +1,7 @@
 .vscode/
 venv/
 backend/backend_venv/
-rl_model/ppo_traffic_tensorboard/
+rl_model/ppo_traffic_tensorboard/PPO_1/
 __pycache__/
 *.pt
 .env
