@@ -133,7 +133,7 @@ python cars.py --source path\to\video_or_image
 Example curl (PowerShell):
 
 ```powershell
-curl http://localhost:5000/api/health
+curl http://localhost:5000/health
 ```
 
 - YOLO detection: use `yolo_model/cars.py` to run detection on a video or camera feed.
