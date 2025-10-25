@@ -1,0 +1,24 @@
+from app.extensions import db
+from app.models.user import User
+from werkzeug.security import generate_password_hash
+
+def get_all_users():
+    users = User.query.all()
+    return [user.to_dict() for user in users]
+
+def create_user(data):
+    official_id = data.get("official_id")
+    username = data.get("username")
+    role = data.get("role")
+    password_hash = generate_password_hash(data.get("password"))
+
+    new_user = User(official_id=official_id, username=username, password_hash=password_hash, role=role)
+    db.session.add(new_user)
+    db.session.commit()
+    return new_user
+
+def update_user(data):
+    pass
+
+def delete_user(user_id):
+    pass
