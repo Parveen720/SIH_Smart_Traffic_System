@@ -1,16 +1,21 @@
 from flask import Flask
-from flask_cors import CORS
 import redis
-import psycopg2
 from influxdb_client_3 import InfluxDBClient3
 from .config import config
-
+from app.extensions import db, jwt, migrate, cors
 from .blueprints.main import main as main_bp
+from .blueprints.auth import auth as auth_bp
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(config)
-    CORS(app)
+
+    db.init_app(app)
+    jwt.init_app(app)
+    migrate.init_app(app, db)
+    cors.init_app(app)
+
+    from . import models
 
     app.redis = redis.Redis(
         host=app.config["REDIS_HOST"],
@@ -25,9 +30,8 @@ def create_app():
         host=app.config["INFLUX_HOST"],
     )
 
-    app.postgres = psycopg2.connect(app.config["POSTGRES_HOST"])
-
-    app.register_blueprint(main_bp)
+    app.register_blueprint(main_bp, url_prefix="/api")
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
     return app
 

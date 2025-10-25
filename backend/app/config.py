@@ -10,4 +10,5 @@ class config:
     INFLUXDB_TOKEN = os.getenv("INFLUXDB_TOKEN")
     INFLUX_ORG = os.getenv("INFLUX_ORG")
     INFLUX_HOST = os.getenv("INFLUX_HOST")
-    POSTGRES_HOST = os.getenv("POSTGRES_HOST")
+    SQLALCHEMY_DATABASE_URI = os.getenv("POSTGRES_HOST")
+    SECRET_KEY = os.getenv("SECRET_KEY")

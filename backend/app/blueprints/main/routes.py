@@ -1,12 +1,13 @@
 from . import main
 from flask import current_app, jsonify
+from app.extensions import db
 
 @main.route('/health', methods=['GET'])
 def health_check():
     try:
         redis_status=current_app.redis.ping()
         influx_status=current_app.influx.get_server_version()
-        postgres_status=current_app.postgres.closed == 0
+        postgres_status = db.session.execute('SELECT 1').scalar() == 1
         if influx_status:
             influx_status = True
         else:
