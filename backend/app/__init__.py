@@ -1,6 +1,7 @@
 from flask import Flask
 from flask_cors import CORS
 import redis
+import psycopg2
 from influxdb_client_3 import InfluxDBClient3
 from .config import config
 
@@ -23,6 +24,8 @@ def create_app():
         token=app.config["INFLUXDB_TOKEN"],
         host=app.config["INFLUX_HOST"],
     )
+
+    app.postgres = psycopg2.connect(app.config["POSTGRES_HOST"])
 
     app.register_blueprint(main_bp)
 
