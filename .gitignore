@@ -5,4 +5,5 @@ rl_model/ppo_traffic_tensorboard/PPO_1/
 __pycache__/
 *.pt
 .env
+*.ps1
 frontend/node_modules/
