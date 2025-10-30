@@ -1,4 +1,5 @@
 import os
+import datetime
 
 class config:
     FLASK_ENV = os.getenv("FLASK_ENV", "development")
@@ -12,3 +13,5 @@ class config:
     INFLUX_HOST = os.getenv("INFLUX_HOST")
     SQLALCHEMY_DATABASE_URI = os.getenv("POSTGRES_HOST")
     SECRET_KEY = os.getenv("SECRET_KEY")
+    JWT_ACCESS_TOKEN_EXPIRES = datetime.timedelta(hours=1)
+    JWT_REFRESH_TOKEN_EXPIRES = datetime.timedelta(days=30)
