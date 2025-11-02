@@ -17,8 +17,28 @@ def create_user(data):
     db.session.commit()
     return new_user
 
-def update_user(data):
-    pass
+def update_user(user_id,data):
+    user = User.query.get(user_id)
+    if not user:
+        return None 
+
+    if "official_id" in data:
+        user.official_id = data["official_id"]
+    if "username" in data:
+        user.username = data["username"]
+    if "role" in data:
+        user.role = data["role"]
+    if "password" in data:
+        user.password_hash = generate_password_hash(data["password"])
+
+    db.session.commit()
+    return user
 
 def delete_user(user_id):
-    pass
+    user = User.query.get(user_id)
+    if not user:
+        return None  
+
+    db.session.delete(user)
+    db.session.commit()
+    return True
