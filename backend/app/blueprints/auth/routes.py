@@ -19,9 +19,9 @@ def login():
     if not user or not check_password_hash(user.password_hash, password):
         return jsonify({"msg": "INVALID_CREDENTIALS"}), 401
 
-    access_token = create_access_token(identity=user.id)
-    refresh_token = create_refresh_token(identity=user.id)
     role = user.role
+    access_token = create_access_token(identity={"user_id": user.id, "role": role})
+    refresh_token = create_refresh_token(identity={"user_id": user.id, "role": role})
 
     response = make_response(jsonify({
         "msg": "LOGIN_SUCCESS",
@@ -48,6 +48,7 @@ def refresh_token():
 @auth.route('/logout', methods=['POST'])
 @jwt_required(verify_type=False, locations=["cookies"])
 def logout():
+    # TODO : Blacklist the used tokens until expiry
     response = jsonify({"msg": "LOGOUT_SUCCESS"})
     unset_access_cookies(response)
     unset_refresh_cookies(response)

@@ -1,6 +1,20 @@
 from app.extensions import db
 from app.models.user import User
 from werkzeug.security import generate_password_hash
+from flask_jwt_extended import verify_jwt_in_request, get_jwt
+from functools import wraps
+from flask import jsonify
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        verify_jwt_in_request()
+        claims = get_jwt()
+        if claims.get("role") != "admin":
+            return jsonify({"msg": "ADMIN_PRIVILEGES_REQUIRED"}), 403
+        return f(*args, **kwargs)
+    
+    return decorated_function
 
 def get_all_users():
     users = User.query.all()
@@ -35,6 +49,7 @@ def update_user(user_id,data):
     return user
 
 def delete_user(user_id):
+    # TODO : Add recovery mechanism
     user = User.query.get(user_id)
     if not user:
         return None  
