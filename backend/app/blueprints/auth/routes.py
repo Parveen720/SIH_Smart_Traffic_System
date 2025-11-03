@@ -12,22 +12,20 @@ from werkzeug.security import check_password_hash
 def login():
     data = request.get_json()
     official_id = data.get('official_id').strip().lower()
-    username = data.get('username').strip().lower()
     password = data.get('password').strip()
 
-    user = User.query.filter_by(official_id=official_id, username=username).first()
+    user = User.query.filter_by(official_id=official_id).first()
     if not user or not check_password_hash(user.password_hash, password):
         return jsonify({"msg": "INVALID_CREDENTIALS"}), 401
 
-    role = user.role
-    access_token = create_access_token(identity={"user_id": user.id, "role": role})
-    refresh_token = create_refresh_token(identity={"user_id": user.id, "role": role})
+    access_token = create_access_token(identity={"user_id": user.id, "role": user.role})
+    refresh_token = create_refresh_token(identity={"user_id": user.id, "role": user.role})
 
     response = make_response(jsonify({
         "msg": "LOGIN_SUCCESS",
-        "role": role,
-        "username": username,
-        "official_id": official_id
+        "role": user.role,
+        "username": user.username,
+        "official_id": user.official_id
     }), 200)
 
     set_access_cookies(response, access_token)

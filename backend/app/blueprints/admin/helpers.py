@@ -21,10 +21,10 @@ def get_all_users():
     return [user.to_dict() for user in users]
 
 def create_user(data):
-    official_id = data.get("official_id")
-    username = data.get("username")
-    role = data.get("role")
-    password_hash = generate_password_hash(data.get("password"))
+    official_id = data.get("official_id").strip().lower()
+    username = data.get("username").strip().lower()
+    role = data.get("role").strip().lower()
+    password_hash = generate_password_hash(data.get("password").strip())
 
     new_user = User(official_id=official_id, username=username, password_hash=password_hash, role=role)
     db.session.add(new_user)

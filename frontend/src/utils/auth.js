@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000'; // Your backend URL
+const API_URL = 'http://localhost:5000/api'; // Your backend URL
 
 const api = axios.create({
   baseURL: API_URL,
@@ -10,19 +10,11 @@ const api = axios.create({
   },
 });
 
-// Maps frontend role names to backend role values
-const roleMap = {
-  'User': 'user',
-  'Admin': 'admin',
-  'Control Room': 'control_room'
-};
-
-export const login = async (officialId, password, role) => {
+export const login = async (officialId, password) => {
   try {
     // Send exactly what backend expects
     const loginData = {
       official_id: officialId.trim(),
-      username: officialId.trim().toLowerCase(), // Backend uses official_id as username
       password: password.trim()
     };
     
@@ -35,11 +27,6 @@ export const login = async (officialId, password, role) => {
 
     const response = await api.post('/auth/login', loginData);
     console.log('Login response:', response.data);
-
-    // Check if the user's role matches the selected role
-    if (roleMap[role] !== response.data.role) {
-      throw new Error('Invalid role selected for this user.');
-    }
 
     return {
       msg: response.data.msg,

@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+// --- Attempting to fix import path ---
 import { login } from '../utils/auth';
 
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const [passwordVisible, setPasswordVisible] = useState(false);
+  
+  // --- Removed 'role' from initial state ---
   const [formData, setFormData] = useState({
-    role: 'User',
     officialId: '',
     password: ''
   });
@@ -42,14 +44,15 @@ export default function Login() {
     try {
       console.log('Attempting login with:', {
         officialId: formData.officialId,
-        role: formData.role
       });
 
-      const response = await login(formData.officialId, formData.password, formData.role);
+      // --- Updated login call, removed 'role' ---
+      const response = await login(formData.officialId, formData.password);
+      
       console.log('Login response received:', response);
       
       if (response.msg === 'LOGIN_SUCCESS') {
-        // Navigate based on role
+        // Navigate based on role (from backend)
         const roleRoutes = {
           'admin': '/admin/dashboard',
           'control_room': '/control-room/dashboard',
@@ -83,7 +86,7 @@ export default function Login() {
                 <img 
                   className="h-24 w-auto filter invert brightness-0" 
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTEIMxgwFgEVzU_jmf6a6AHi7M6EqfmaqLuxMAiU3tHIIr3POu298DbxVUcsczE_CU9WoqiDoU-aEmIMxweD3ZaQuSg7faCRhlgh2HB-R_f70EfrzgBMxwLVL5h_p4GnG7dnPyLpITK1JozUeYZ6oweuZCLirehk3x4X1eA-JIv3OWqUuznYVqYoKnwXnlpdr4Sp1Qfkx6omGIlYt6T3d77i7h-ST72Vs1lP2tQBwgB9F0MXYlLj58HId4VuaKnyxbGUgzTmIWl0hZ"
-                  data-alt="Emblem of India, the Ashoka Chakra" 
+                  alt="Emblem of India, the Ashoka Chakra" 
                 />
                 <div className="flex flex-col gap-2">
                   <h1 className="text-4xl font-black tracking-tight">Jaipur Traffic Police</h1>
@@ -95,7 +98,8 @@ export default function Login() {
               <div className="w-full max-w-md space-y-8">
                 <div>
                   <h2 className="text-4xl font-black text-text-light dark:text-text-dark">Sign In</h2>
-                  <p className="mt-2 text-base text-gray-500 dark:text-gray-400">Please select your role and enter your credentials.</p>
+                  {/* --- Updated description text --- */}
+                  <p className="mt-2 text-base text-gray-500 dark:text-gray-400">Please enter your credentials to sign in.</p>
                 </div>
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   {error && (
@@ -103,41 +107,9 @@ export default function Login() {
                       {error}
                     </div>
                   )}
-                  <div className="flex h-12 w-full items-center justify-center rounded-lg bg-background-light dark:bg-background-dark p-1.5">
-                    <label className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-primary/30 has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-gray-500 dark:text-gray-400 text-sm font-bold leading-normal transition-all duration-200">
-                      <span className="truncate">User</span>
-                      <input 
-                        checked={formData.role === 'User'} 
-                        onChange={handleInputChange} 
-                        className="invisible w-0" 
-                        name="role" 
-                        type="radio" 
-                        value="User"
-                      />
-                    </label>
-                    <label className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-primary/30 has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-gray-500 dark:text-gray-400 text-sm font-bold leading-normal transition-all duration-200">
-                      <span className="truncate">Admin</span>
-                      <input 
-                        checked={formData.role === 'Admin'} 
-                        onChange={handleInputChange} 
-                        className="invisible w-0" 
-                        name="role" 
-                        type="radio" 
-                        value="Admin"
-                      />
-                    </label>
-                    <label className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-primary/30 has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-gray-500 dark:text-gray-400 text-sm font-bold leading-normal transition-all duration-200">
-                      <span className="truncate">Control Room</span>
-                      <input 
-                        checked={formData.role === 'Control Room'} 
-                        onChange={handleInputChange} 
-                        className="invisible w-0" 
-                        name="role" 
-                        type="radio" 
-                        value="Control Room"
-                      />
-                    </label>
-                  </div>
+                  
+                  {/* --- Role selection UI removed --- */}
+
                   <label className="flex flex-col min-w-40 flex-1">
                     <p className="text-text-light dark:text-text-dark text-sm font-medium leading-normal pb-2">User ID / Badge Number</p>
                     <input 
@@ -191,3 +163,4 @@ export default function Login() {
     </div>
   );
 }
+
