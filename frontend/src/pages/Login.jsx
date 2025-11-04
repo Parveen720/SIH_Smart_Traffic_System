@@ -84,7 +84,7 @@ export default function Login() {
               <div className="absolute inset-0 bg-primary/80"></div>
               <div className="relative z-10 flex flex-col items-center text-center gap-6">
                 <img 
-                  className="h-24 w-auto filter invert brightness-0" 
+                  className="h-24 w-auto " 
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTEIMxgwFgEVzU_jmf6a6AHi7M6EqfmaqLuxMAiU3tHIIr3POu298DbxVUcsczE_CU9WoqiDoU-aEmIMxweD3ZaQuSg7faCRhlgh2HB-R_f70EfrzgBMxwLVL5h_p4GnG7dnPyLpITK1JozUeYZ6oweuZCLirehk3x4X1eA-JIv3OWqUuznYVqYoKnwXnlpdr4Sp1Qfkx6omGIlYt6T3d77i7h-ST72Vs1lP2tQBwgB9F0MXYlLj58HId4VuaKnyxbGUgzTmIWl0hZ"
                   alt="Emblem of India, the Ashoka Chakra" 
                 />
