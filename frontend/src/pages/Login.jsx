@@ -81,16 +81,12 @@ export default function Login() {
           <div className="flex w-full min-h-screen">
             <div className="relative hidden lg:flex w-2/5 flex-col items-center justify-center bg-cover bg-center p-12 text-white" 
                  style={{backgroundImage: "url('https://images.pexels.com/photos/255379/pexels-photo-255379.jpeg')"}}>
-              <div className="absolute inset-0 bg-primary/80"></div>
+              <div className="absolute inset-0 bg-black/80"></div>
               <div className="relative z-10 flex flex-col items-center text-center gap-6">
-                <img 
-                  className="h-24 w-auto " 
-                  src={logo}
-                  alt="LOGO" 
-                />
-                <div className="flex flex-col gap-2">
-                  <h1 className="text-4xl font-black tracking-tight">Marg Darshak</h1>
-                  <p className="text-lg font-medium opacity-90">guiding your every move</p>
+                <img className="h-32 w-auto" src={logo} alt="LOGO" />
+                <div className="flex flex-col gap-1">
+                  <h1 className="text-4xl font-black tracking-tight">IntelliRoute</h1>
+                  <p className="text-lg font-medium opacity-90"> - by MargDarshak &#9829;</p>
                 </div>
               </div>
             </div>
