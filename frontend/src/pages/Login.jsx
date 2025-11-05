@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-// --- Attempting to fix import path ---
+import logo from '../images/logo.png';
 import { login } from '../utils/auth';
 
 export default function Login() {
@@ -80,17 +80,17 @@ export default function Login() {
         <div className="flex flex-1">
           <div className="flex w-full min-h-screen">
             <div className="relative hidden lg:flex w-2/5 flex-col items-center justify-center bg-cover bg-center p-12 text-white" 
-                 style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDH0yRwVVwxeoIV0xaGwlqGsGPdueVZAOuhRvXUz-Xi-rxOxW-jWtbIvI_vMkQKbTJQYkWRYDhsnmo9ua0Vr1DzeXfl7JDWNIZ43_9WkbnUNR5zKFys4YEUhbSBpqb1XgG-Uq68J72w0ay1XvtIviNIfXieNfZY8TXgyfUxp0HzAuA8nLS_nhZEFgjTsHD_VzkkNTDrscTuGSoz1yQDzUfCtlZHg30H-Yb6Jxf8BYXr_NVhD2pKSfiX8CEeKi2t28n0TO8CUXqvQ0z3')"}}>
+                 style={{backgroundImage: "url('https://images.pexels.com/photos/255379/pexels-photo-255379.jpeg')"}}>
               <div className="absolute inset-0 bg-primary/80"></div>
               <div className="relative z-10 flex flex-col items-center text-center gap-6">
                 <img 
                   className="h-24 w-auto " 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTEIMxgwFgEVzU_jmf6a6AHi7M6EqfmaqLuxMAiU3tHIIr3POu298DbxVUcsczE_CU9WoqiDoU-aEmIMxweD3ZaQuSg7faCRhlgh2HB-R_f70EfrzgBMxwLVL5h_p4GnG7dnPyLpITK1JozUeYZ6oweuZCLirehk3x4X1eA-JIv3OWqUuznYVqYoKnwXnlpdr4Sp1Qfkx6omGIlYt6T3d77i7h-ST72Vs1lP2tQBwgB9F0MXYlLj58HId4VuaKnyxbGUgzTmIWl0hZ"
-                  alt="Emblem of India, the Ashoka Chakra" 
+                  src={logo}
+                  alt="LOGO" 
                 />
                 <div className="flex flex-col gap-2">
-                  <h1 className="text-4xl font-black tracking-tight">Jaipur Traffic Police</h1>
-                  <p className="text-lg font-medium opacity-90">Securing Our Streets</p>
+                  <h1 className="text-4xl font-black tracking-tight">Marg Darshak</h1>
+                  <p className="text-lg font-medium opacity-90">guiding your every move</p>
                 </div>
               </div>
             </div>
