@@ -1,6 +1,7 @@
 from . import intersections
 import json
 from flask import current_app, request, jsonify
+from app.extensions import socketio
 
 @intersections.route("<intersection_id>/data", methods=["POST"])
 def put_data(intersection_id):
@@ -16,5 +17,24 @@ def put_data(intersection_id):
         k: json.dumps(v) if isinstance(v, (dict, list)) else v
         for k, v in data.items()
     }
-    current_app.redis.hset(f"intersection:{intersection_id}", mapping=clean_data)
+    current_app.redis.hset(intersection_id, mapping=clean_data)
+
+    payload = {
+        "intersection_id": intersection_id,
+        "data": data
+    }
+    current_app.redis.publish("traffic_updates", json.dumps(payload))
+
     return jsonify({"status": "success"}), 200
+
+def redis_listener(app):
+    with app.app_context():
+        pubsub = app.redis.pubsub()
+        pubsub.subscribe("traffic_updates")
+
+        for message in pubsub.listen():
+            if message['type'] == 'message':
+                data = json.loads(message["data"])
+                intersection_id = data.get("intersection_id")
+                socketio.emit('traffic_update', data, room=intersection_id)
+                print(f"Emitted update to intersection {intersection_id}: {data}")
