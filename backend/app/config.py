@@ -11,6 +11,7 @@ class config:
     INFLUXDB_TOKEN = os.getenv("INFLUXDB_TOKEN")
     INFLUX_ORG = os.getenv("INFLUX_ORG")
     INFLUX_HOST = os.getenv("INFLUX_HOST")
+    INFLUX_BUCKET = os.getenv("INFLUX_BUCKET")
     SQLALCHEMY_DATABASE_URI = os.getenv("POSTGRES_HOST")
     SECRET_KEY = os.getenv("SECRET_KEY")
     JWT_ACCESS_TOKEN_EXPIRES = datetime.timedelta(hours=1)

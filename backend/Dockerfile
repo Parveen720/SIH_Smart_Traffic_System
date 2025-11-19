@@ -18,7 +18,7 @@ ENV PYTHONUNBUFFERED=1
 FROM base AS dev
 # Install any dev tools (optional, e.g., watchdog or debugpy)
 RUN pip install --no-cache-dir watchdog
-CMD ["python", "-m", "app"]
+CMD ["flask", "run", "--host=0.0.0.0"]
 
 # ---- Production stage ----
 FROM base AS prod
