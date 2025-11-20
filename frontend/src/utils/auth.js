@@ -1,95 +1,92 @@
-import axios from 'axios';
+import axios from "axios";
 
-const API_URL = 'http://localhost:5000/api'; // Your backend URL
+const API_URL = "http://localhost:5000/api";
 
 const api = axios.create({
   baseURL: API_URL,
-  withCredentials: true, // Important for handling cookies
+  withCredentials: true, // REQUIRED for cookie authentication
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
+// ------------------------------
+// LOGIN (using cookies)
+// ------------------------------
 export const login = async (officialId, password) => {
   try {
-    // Send exactly what backend expects
     const loginData = {
       official_id: officialId.trim(),
-      password: password.trim()
+      password: password.trim(),
     };
-    
-    console.log('Making login request to:', `${API_URL}/auth/login`);
 
-    console.log('Attempting login with data:', {
-      ...loginData,
-      password: '****' // Hide password in logs
+    console.log("Making login request to:", `${API_URL}/auth/login`);
+    console.log("Attempting login with:", {
+      official_id: loginData.official_id,
+      password: "****",
     });
 
-    const response = await api.post('/auth/login', loginData);
-    console.log('Login response:', response.data);
+    const response = await api.post("/auth/login", loginData);
 
-    // Store token in localStorage
-    if (response.data.token) {
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user_role', response.data.role);
-      localStorage.setItem('username', response.data.username);
-      localStorage.setItem('official_id', response.data.official_id);
-    }
+    console.log("Login response:", response.data);
+
+    // No token handling → cookie stores JWT
+    // Store minimal user info (optional)
+    localStorage.setItem("user_role", response.data.role);
+    localStorage.setItem("username", response.data.username);
+    localStorage.setItem("official_id", response.data.official_id);
 
     return {
       msg: response.data.msg,
       role: response.data.role,
       username: response.data.username,
       official_id: response.data.official_id,
-      token: response.data.token
+      authenticated: true,
     };
   } catch (error) {
-    console.error('Login error details:', {
-      status: error.response?.status,
-      statusText: error.response?.statusText,
-      data: error.response?.data,
-      message: error.message
-    });
-    console.error('Login error:', {
-      status: error.response?.status,
-      message: error.response?.data?.msg || error.message,
-      error: error
-    });
-    
+    console.error("Login error details:", error);
+
     if (error.response?.status === 401) {
-      throw new Error('Invalid credentials. Please check your User ID and password.');
+      throw new Error(
+        "Invalid credentials. Please check your User ID and password."
+      );
     }
-    throw error.response?.data?.msg || error.message || 'An error occurred during login.';
+
+    throw new Error(error.response?.data?.msg || "Login failed");
   }
 };
 
+// ------------------------------
+// LOGOUT (backend clears cookie)
+// ------------------------------
 export const logout = async () => {
   try {
-    await api.post('/auth/logout');
+    await api.post("/auth/logout");
   } catch (error) {
-    console.error('Logout error:', error);
+    console.error("Logout error:", error);
   } finally {
-    // Clear localStorage regardless of API response
-    localStorage.removeItem('token');
-    localStorage.removeItem('user_role');
-    localStorage.removeItem('username');
-    localStorage.removeItem('official_id');
+    localStorage.removeItem("user_role");
+    localStorage.removeItem("username");
+    localStorage.removeItem("official_id");
   }
 };
 
-export const refreshToken = async () => {
+// ------------------------------
+// CHECK AUTHENTICATION (cookie validation)
+// ------------------------------
+export const checkAuth = async () => {
   try {
-    const response = await api.post('/auth/refresh');
-    if (response.data.token) {
-      localStorage.setItem('token', response.data.token);
-    }
-    return response.data;
+    const response = await api.get("/auth/check"); // backend verifies JWT cookie
+
+    return {
+      authenticated: true,
+    };
   } catch (error) {
-    // If refresh fails, clear auth
-    localStorage.removeItem('token');
-    localStorage.removeItem('user_role');
-    localStorage.removeItem('username');
-    localStorage.removeItem('official_id');
-    throw error.response?.data?.msg || 'Token refresh failed';
+    return { authenticated: false };
   }
 };
+
+// ------------------------------
+// refreshToken REMOVED
+// (Flask cookie JWT does not need manual refresh from frontend)
+// ------------------------------

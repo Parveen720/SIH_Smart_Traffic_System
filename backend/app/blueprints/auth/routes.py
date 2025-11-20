@@ -25,13 +25,18 @@ def login():
         "msg": "LOGIN_SUCCESS",
         "role": user.role,
         "username": user.username,
-        "official_id": user.official_id
+        "official_id": user.official_id,
     }), 200)
 
     set_access_cookies(response, access_token)
     set_refresh_cookies(response, refresh_token)
 
     return response
+
+@auth.route('/check', methods=['GET'])
+@jwt_required(verify_type=False, locations=["cookies"])
+def check_auth():
+    return jsonify({"authenticated": True}), 200
 
 @auth.route('/refresh', methods=['POST'])
 @jwt_required(refresh=True, locations=["cookies"])

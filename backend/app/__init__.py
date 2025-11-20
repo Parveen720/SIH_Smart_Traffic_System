@@ -18,7 +18,7 @@ def create_app():
     db.init_app(app)
     jwt.init_app(app)
     migrate.init_app(app, db)
-    cors.init_app(app)
+    cors.init_app(app,supports_credentials=True,origins=["http://localhost:3000"])
     socketio.init_app(app)
 
     from . import models

@@ -18,5 +18,7 @@ class config:
     JWT_REFRESH_TOKEN_EXPIRES = datetime.timedelta(days=30)
     JWT_TOKEN_LOCATION = ["cookies"]
     JWT_COOKIE_SECURE = False # Set to True in production with HTTPS
-    JWT_COOKIE_SAMESITE = "None"
-    JWT_COOKIE_CSRF_PROTECT = True
+    JWT_COOKIE_SAMESITE = "Lax"
+    JWT_COOKIE_CSRF_PROTECT = False # set to True to enable CSRF protection
+    JWT_ACCESS_COOKIE_NAME = "access_token_cookie"
+    JWT_REFRESH_COOKIE_NAME = "refresh_token_cookie"

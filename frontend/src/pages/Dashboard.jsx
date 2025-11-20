@@ -8,7 +8,6 @@ export default function Dashboard() {
   // Log when component mounts
   useEffect(() => {
     console.log('Dashboard component mounted');
-    console.log('Token:', localStorage.getItem('token'));
     console.log('User:', localStorage.getItem('username'));
   }, []);
 

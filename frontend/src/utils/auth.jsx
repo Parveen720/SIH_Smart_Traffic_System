@@ -1,20 +1,49 @@
-import { Navigate } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
+import axios from "axios";
 
-// Check if user is authenticated
-const isAuthenticated = () => {
-  const token = localStorage.getItem('token');
-  console.log('Auth check - Token exists:', !!token);
-  return token !== null && token !== '';
-};
+const api = axios.create({
+  baseURL: "http://localhost:5000/api",
+  withCredentials: true
+});
+
+// Cookie-based authentication check (no tokens)
+async function checkAuth() {
+  try {
+    const res = await api.get("/auth/check");
+    return res.data; 
+  } catch {
+    return { authenticated: false };
+  }
+}
 
 export function RequireAuth({ children }) {
-  const authenticated = isAuthenticated();
-  
-  if (!authenticated) {
-    console.log('User not authenticated, redirecting to login');
+  const [authState, setAuthState] = useState({
+    loading: true,
+    authenticated: false
+  });
+
+  useEffect(() => {
+    async function verify() {
+      const result = await checkAuth();
+      setAuthState({
+        loading: false,
+        authenticated: result.authenticated
+      });
+    }
+    verify();
+  }, []);
+
+  // While waiting for backend response → show loading
+  if (authState.loading) {
+    return <div className="text-center mt-10 text-lg">Checking authentication...</div>;
+  }
+
+  // If not authenticated → redirect to login
+  if (!authState.authenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  console.log('User authenticated, rendering dashboard');
+  // Otherwise → allow page load
   return children;
 }
