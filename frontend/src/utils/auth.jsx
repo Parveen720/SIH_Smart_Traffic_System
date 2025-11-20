@@ -1,14 +1,20 @@
 import { Navigate } from 'react-router-dom';
 
-// Placeholder auth check - replace with your actual auth logic
+// Check if user is authenticated
 const isAuthenticated = () => {
-  return localStorage.getItem('token') !== null;
+  const token = localStorage.getItem('token');
+  console.log('Auth check - Token exists:', !!token);
+  return token !== null && token !== '';
 };
 
 export function RequireAuth({ children }) {
-  if (!isAuthenticated()) {
+  const authenticated = isAuthenticated();
+  
+  if (!authenticated) {
+    console.log('User not authenticated, redirecting to login');
     return <Navigate to="/login" replace />;
   }
 
+  console.log('User authenticated, rendering dashboard');
   return children;
 }
